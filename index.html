@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQA midterm 2 flashcards</title>
+<meta name="claude:search" content="Flashcards for a Software Quality Assurance midterm, split into seven study groups covering contract review, SQA components, development and quality plans, and software risks. Pick a group, tap a card to flip it, and step through the deck. Black and white study app with a mint accent, like Anki or Quizlet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mint:#b8f5d0;--mute:light-dark(#555,#aaa);--line:light-dark(#ddd,#2a2a2a);--card:light-dark(#fff,#151515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--mint);color:#0b0b0b;padding:20px 16px 14px}
+header .w{max-width:760px;margin:0 auto}
+header h1{font-size:clamp(30px,7vw,44px)}
+header p{margin:6px 0 0;font-size:14px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-size:14px;font-weight:600}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header><div class="w"><h1>SQA midterm 2</h1><p>Flashcards for all 7 groups, word for word from your slides. Tap a card to flip it.</p></div></header>
+<nav><div class="scroll" id="tabs"></div></nav>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+#gname{font-size:clamp(22px,5vw,30px)}
+#count{color:var(--mute);font-size:14px;margin:4px 0 14px}
+#card{width:100%;min-height:52vh;display:flex;flex-direction:column;justify-content:center;text-align:start;padding:24px 20px;border-radius:18px;border:2px solid var(--ink);background:var(--card);transition:background .15s}
+#card.back{background:var(--mint);color:#0b0b0b;border-color:#0b0b0b}
+#card .tag{font-size:13px;font-weight:600;margin-bottom:10px;opacity:.7}
+#card .q{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(22px,5.5vw,30px);line-height:1.15}
+#card ul{margin:0;padding-inline-start:20px;font-size:16px}
+#card li{margin:4px 0}
+#card li.sub{list-style:circle;margin-inline-start:18px}
+#card .hint{margin-top:16px;font-size:13px;opacity:.6}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:14px 0}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:3px;width:0}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ctl button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.ctl #flip{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl2{display:flex;gap:8px;margin-top:8px}
+.ctl2 button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:14px}
+</style>
+<main>
+<h2 id="gname"></h2>
+<div id="count"></div>
+<button id="card" aria-live="polite"></button>
+<div class="bar"><i id="prog"></i></div>
+<div class="ctl"><button id="prev">Previous</button><button id="flip">Flip</button><button id="next">Next</button></div>
+<div class="ctl2"><button id="shuf">Shuffle</button><button id="reset">In order</button></div>
+</main>
+
+<script>
+{
+const G=[
+{n:"Group 1: Contract review basics",c:[
+["Situations that lead a SW company to sign a contract (3)",["Participation in a tender","Submission of a proposal according to the customer's RFP (Request for Proposal)","Receipt of an order from a company's customer"]],
+["What is contract review?",["The SQA component devised to guide review drafts of proposal and contract documents","If applicable, provides oversight (supervision) of the contracts carried out with potential project partners and subcontractors"]],
+["Stage 1: proposal draft review. When, and what does it review? (4)",["Review of the proposal draft prior to submission to the potential customer. Reviews the final proposal draft:","- Customer's requirement documents","- Customer's additional details and explanations of the requirements","- Cost and resources estimates","- Subcontractor's responsibilities"]],
+["Stage 2: contract draft review. When, and on what basis?",["Review of the contract draft prior to signing","Reviews the contract draft on the basis of the proposal and the understandings (include changes) reached during the contract negotiation sessions"]],
+["How do reviewers assure full coverage of relevant subjects?",["The individuals who perform the review thoroughly examine the draft while referring to a comprehensive range of review subjects","A check-list is very helpful for assuring the full coverage of relevant subjects"]],
+["Who performs a contract review? (3)",["The leader of the proposal team","The members of the proposal team","A team of outside experts"]]
+]},
+{n:"Group 2: Contract review objectives",c:[
+["Proposal draft review: 7 objectives",["Customer requirements have been clarified and documented","Alternative approaches for carrying out the project have been examined","Formal aspects of the relationship between the customer and SW firm have been specified","Identification of development risks","Adequate estimation of project resources and timetable have been prepared","Examination of the customer's capacity to fulfill his commitments","Definition and projection proprietary rights"]],
+["Contract draft review: 3 objectives",["No un-clarified issues remain in the contract draft","All the understandings reached between the customer and the firm are to be fully and correctly documented","No changes, additions, or omissions that have not been discussed and agreed upon should be introduced into the contract draft"]]
+]},
+{n:"Group 3: Extent of review and major proposals",c:[
+["Factors affecting the extent of a contract review (4)",["Project magnitude, usually measured in man-month resources","Project technical complexity","Degree of staff acquaintance with and experience in the project area","Project organizational complexity: the greater the number of organizations (partners, subcontractors, customers) taking part in the project, the greater the contract review efforts required"]],
+["Characteristics of a major proposal (4)",["Very large-scale project","Very high technical complexity","New professional area for the company","High organizational complexity"]],
+["Difficulties of contract reviews for major proposals (3)",["Time pressures","Proper contract review requires substantial professional work","The potential contract review team members are very busy"]],
+["Recommended approaches for major contract reviews (2)",["The contract review should be scheduled","A contract team leader should be appointed"]],
+["Activities of the contract review team leader (6)",["Recruitment of the team members","Distribution of review tasks","Coordination between members","Coordination between the review team and the proposal team","Follow-up of activities, especially compliance with the schedule","Summarization of the findings and their delivery to the proposal team"]]
+]},
+{n:"Group 4: SQA components, part 1",c:[
+["Classes of SQA system components (6)",["Pre-project components","Software project life cycle components","Infrastructure components for error avoidance and improvements","Management SQA components","SQA standards, system certification and assessment components","Organizing for SQA – the human components"]],
+["Contract activities (4)",["Clarification of the customer's requirements","Review of the project's schedule and resource requirement estimates","Evaluation of the professional staff's capacity to carry out the proposed project","Evaluation of the customer's capacity to fulfill his obligations"]],
+["Main issues in the project development plan (4)",["Schedules","Required manpower and hardware resources","Organizational issues: subcontractors and partnerships","Project methodology, development tools"]],
+["Main issues in the project's quality plan (3)",["Quality goals","Criteria for starting and ending each project stage","Lists of reviews, tests, and other scheduled verification and validation activities"]],
+["Life cycle: 2 stages and 5 main components",["Stages: development life cycle stage; operation-maintenance stage","Components:","- Reviews","- Expert opinions","- Software testing","- Software maintenance","- Assurance of the quality of the external parts"]],
+["Reviews and expert opinions",["Reviews: the design phase produces different documents that need review: design documents, SW test documents, installation plans, etc.","Expert opinions: support quality assessment efforts by introducing additional external capabilities into the organization's in-house development process"]],
+["Software testing: definition and 2 types",["A formal process carried out by a specialized testing team in which a software unit, several integrated SW units or an entire SW package are examined by running the programs on a computer","- Black Box Testing (functionality test)","- White Box Testing (structural test)"]],
+["Software maintenance types (3)",["Corrective maintenance","Adaptive maintenance","Functionality improvement maintenance"]],
+["Management SQA components: purpose and 3 control components",["Support the managerial control of software development projects and maintenance services","- Project progress control","- Software quality metrics","- Software quality costs"]],
+["Project progress control: purpose and activities",["To detect the appearance of any situation that may make difference from the project's plans and maintenance performance","Activities: resource usage, schedules, risk management, budget"]],
+["Software quality metrics and software quality costs",["Metrics: measurement is an effective tool for the support of control activities and the initiation of process improvements","Costs: management is especially interested in the total sum of the quality costs","Quality cost analysis can help identify teams whose ineffective QA efforts result in higher than average quality cost. The results can then be used to help the teams improve"]]
+]},
+{n:"Group 5: SQA components, part 2",c:[
+["Goal of infrastructure components",["Avoidance of software faults, or at least lowering fault rates, as well as improving productivity"]],
+["Infrastructure components (5)",["Procedures and work instructions","Staff training, retraining and certification","Preventive and corrective actions","Configuration management","Documentation control"]],
+["Procedures and work instructions",["Procedures are planned to be generally applicable and to serve the entire organization"]],
+["Staff training, retraining and certification (3)",["Training new employees and retraining those employees who have changed assignments","Continuously updating staff with respect to professional developments and the in-house, hands-on experience acquired","Certifying employees after their knowledge and ability have been demonstrated"]],
+["Preventive and corrective actions (3) and data sources",["Implementation of changes that prevent similar failures in the future","Correction of similar faults found among the activities performed by other teams","Implementing proven successful methodologies to enhance the probability of repeat successes","Data sources: design review reports, software test reports, customers' complaints"]],
+["Configuration management",["Deals with modifying software to create new versions and releases by introducing procedures to control the change process"]],
+["Quality management standards",["Focus on what is required and leave the decision about how to achieve it to the organization","Organizations that comply with quality achievement requirements can then seek SQA certification","Examples: CMMI, ISO 9001"]],
+["Project process standards",["Professional standards that provide practical guidelines (dealing with the question of \"how\") for the development team","Examples: ISO 12207, ISO 1012"]],
+["SQA unit: task and primary roles (5)",["Task: serve as the main moving force, initiator, and coordinator of the SQA system and its application","- Preparation of annual quality programs","- Consultation with in-house staff and outside experts on software quality issues","- Conduct of internal quality assurance audits","- Leadership of quality assurance various committees","- Support of existing QA infrastructure components and their updates, and development of new components"]],
+["SQA trustees: who and contributions (4)",["Members of development and maintenance teams who have a special interest in software quality","- Solving team or unit local quality problems","- Detecting deviations from quality procedures and instructions","- Initiating improvements in SQA components","- Reporting to the SQA unit about quality issues in their team or unit"]],
+["External vs internal projects",["External (outside-contracted): developed by software houses for the use of other companies","Internal (in-house): developed by one unit of an organization for another unit in the same organization (the majority of projects)"]],
+["Types of internal projects (2)",["Administrative or operative software applied internally, such as sales, financial, HR and management systems","Software packages originally intended to be sold to the public, such as computer games, educational software, word processors and sales packages","Common to all: no external body contributes as client"]]
+]},
+{n:"Group 6: Development and quality plans",c:[
+["Development plan and quality plan objectives (5)",["Scheduling development activities that will lead to successful and timely completion of the project, and estimating the required manpower resources and budget","Recruiting team members and allocating development resources","Resolving development risks","Implementing required SQA activities","Providing management with data needed for project control"]],
+["Elements of the development plan (11)",["Project products","Project interfaces","Project methodology and development tools","SW development standards and procedures","The mapping of the development process (project management Gantt)","Project milestones (documents, code, report)","Project staff organization","Development facilities","Development risks","Control methods","Project cost estimation"]],
+["Project products (3)",["Design documents specifying dates of completion, indicating those items to be delivered to the customer (\"deliverables\")","Software products (specifying completion date and installation site)","Training tasks (specifying dates, participants and sites)"]],
+["Project interfaces (3)",["Interfaces with existing software packages (software interface), e.g. Hospital System","Interfaces with other software and/or hardware development teams working on the same system or project (cooperation and coordination links)","Interfaces with existing hardware (hardware interface)"]],
+["Methodology, standards and procedures, and mapping",["Methodology and development tools: applied at each phase of the project; depend on the nature/size of the project","Standards and procedures: a list should be prepared of the ones to be applied in the project","Mapping: providing detailed definitions of each of the project's phases"]],
+["Project milestones and development facilities",["Milestones: for each milestone, its completion time and project products (documents and code) are to be defined","Facilities: hardware, software and hardware development tools, office space, and other items"]],
+["Project staff organization (4)",["Organizational structure","Professional requirements","Number of team members required for each period of time, according to the activities scheduled","Names of team leaders and team members"]],
+["Control methods and project cost estimation",["Control methods: the project manager and department management apply a series of monitoring practices when preparing progress reports and coordinating meetings","Cost estimation: based on proposal cost estimates, followed by a thorough review of their continued relevance based on updated human resource estimates, contracts negotiated with subcontractors and suppliers, and so forth"]],
+["Elements of the quality plan (5)",["Quality goals (quantitative measures, example page 102)","Planned review activities","Planned SW tests (a complete list should be provided)","Planned acceptance tests for externally developed SW","Configuration management: tools and procedures, including change-control procedures applied throughout the project"]],
+["Planned review activities: details (5)",["The scope of review activity","The type","The schedule (priorities)","The specific procedure to be applied","Who is responsible for carrying out the review activity"]],
+["Planned SW tests: details for each test (5)",["The unit, integration or the complete system to be tested","The type of testing activities to be carried out","The planned test schedule","The specific procedure","Who is responsible"]]
+]},
+{n:"Group 7: Risks",c:[
+["What is a development risk? Examples (3)",["A state or property of a development task or environment which, if ignored, will increase the likelihood of project failure","- Technological gap","- Staff shortages","- Interdependence of organizational elements: the likelihood that suppliers or specialized HW or SW subcontractors will not fulfill their… (cut off on slide)"]],
+["Classes of software development risks (6)",["Scheduling and timing risks","System functionality risks","Subcontracting risks","Requirement management risks","Resource usage and performance risks","Personnel management risks"]],
+["Boehm and Ross's top 10 software risk items: 1–5",["1. Developing wrong software functions","2. Unrealistic schedules and budgets","3. Developing wrong user interface","4. Gold plating","5. Continuing stream of requirement changes"]],
+["Boehm and Ross's top 10 software risk items: 6–10",["6. Shortfalls in externally furnished components","7. Shortfalls in externally performed tasks","8. Personnel shortfalls","9. Real-time performance shortfalls","10. Straining computer science capabilities"]]
+]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+let g=0,i=0,back=false,order=[];
+try{const s=+localStorage.getItem("sqa-g");if(s>=0&&s<G.length)g=s}catch(e){}
+function setOrder(shuf){order=G[g].c.map((_,k)=>k);if(shuf){for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}}i=0;back=false}
+function tabs(){$("tabs").innerHTML=G.map((x,k)=>`<button data-g="${k}" aria-pressed="${k===g}">Group ${k+1}</button>`).join("")}
+function draw(){
+const grp=G[g],c=grp.c[order[i]];
+$("gname").textContent=grp.n;
+$("count").textContent=`Card ${i+1} of ${grp.c.length}`;
+$("prog").style.width=((i+1)/grp.c.length*100)+"%";
+const card=$("card");card.classList.toggle("back",back);
+card.innerHTML=back
+?`<div class="tag">Answer</div><ul>${c[1].map(l=>l.startsWith("- ")?`<li class="sub">${esc(l.slice(2))}</li>`:`<li>${esc(l)}</li>`).join("")}</ul><div class="hint">Tap to see the question</div>`
+:`<div class="tag">Question</div><div class="q">${esc(c[0])}</div><div class="hint">Say the answer, then tap to check</div>`;
+}
+function go(d){const n=G[g].c.length;i=(i+d+n)%n;back=false;draw()}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;g=+b.dataset.g;try{localStorage.setItem("sqa-g",g)}catch(e){}setOrder(false);tabs();draw();window.scrollTo({top:0})});
+$("card").addEventListener("click",()=>{back=!back;draw()});
+$("flip").addEventListener("click",()=>{back=!back;draw()});
+$("next").addEventListener("click",()=>go(1));
+$("prev").addEventListener("click",()=>go(-1));
+$("shuf").addEventListener("click",()=>{setOrder(true);draw()});
+$("reset").addEventListener("click",()=>{setOrder(false);draw()});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key===" "){e.preventDefault();back=!back;draw()}});
+let sx=null;$("card").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+$("card").addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60){e.preventDefault();go(dx<0?1:-1)}});
+setOrder(false);tabs();draw();
+}
+</script>
+</body>
+</html>
